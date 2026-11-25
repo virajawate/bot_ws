@@ -197,7 +197,7 @@
         </scan>
         <range>
           <min>0.05</min>
-          <max>10.0</max>
+          <max>20.0</max>
         </range>
       </ray>
     </sensor>
