@@ -119,6 +119,15 @@ def generate_launch_description():
     )
     ld.add_action(scan_bridge)
 
+    imu_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=['/imu@sensor_msgs/msg/Imu[ignition.msgs.IMU'],
+        parameters=[{'override_frame_id': 'imu_link'}],
+        output='screen',
+    )
+    ld.add_action(imu_bridge)
+
     rviz = Node(
         package='rviz2',
         executable='rviz2',
