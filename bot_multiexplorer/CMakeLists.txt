@@ -16,5 +16,9 @@ find_package(tf2 REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
 find_package(visualization_msgs REQUIRED)
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/launch")
+  install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
+endif()
+
 ament_export_include_directories(include)
 ament_package()
