@@ -148,6 +148,7 @@ Important implementation review points for future work:
 The package manifest declares ROS 2 dependencies similar to the explorer package, but the inspected CMake file only calls `ament_export_include_directories(include)` and `ament_package()`. The queried `include/` and `src/` directories were not found in the inspected branch.
 
 Therefore, describe this as a **package scaffold / placeholder until verified otherwise**. Do not claim multi-robot coordination, task allocation, inter-robot communication, or multi-agent planning is implemented without finding the code.
+Also follow the [tutorial on link](https://www.theconstruct.ai/ros-qa-130-how-to-launch-multiple-robots-in-gazebo-simulator/).
 
 ### bot_nav
 
