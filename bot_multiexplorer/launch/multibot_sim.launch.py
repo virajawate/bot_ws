@@ -14,6 +14,7 @@ def generate_launch_description():
 	
 	world_file = os.path.join(pkg_bringup, 'worlds', 'testingMap.sdf')
 	rviz_config = os.path.join(pkg_bringup, 'config', 'bot.rviz')
+	use_rviz = DeclareLaunchArgument('use_rviz', default_value='false')
 	use_sim_time = DeclareLaunchArgument('use_sim_time', default_value='true')
 	world_arg = DeclareLaunchArgument('world_arg', default_value=world_file)
 	rviz_config_file = DeclareLaunchArgument('rviz_config_file', default_value=rviz_config)
