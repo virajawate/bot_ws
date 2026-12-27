@@ -14,7 +14,8 @@ def generate_launch_description():
 	
 	world_file = os.path.join(pkg_bringup, 'worlds', 'testingMap.sdf')
 	rviz_config = os.path.join(pkg_bringup, 'config', 'bot.rviz')
-	use_rviz = DeclareLaunchArgument('use_rviz', default_value='false')
+	use_rviz = DeclareLaunchArgument('use_rviz', default_value='false', description="Use Legacy Bringup Rviz")
+	n_bots = DeclareLaunchArgument('n_bots', default_value=2, description="Number of bots to spawn in GzSim")
 	use_sim_time = DeclareLaunchArgument('use_sim_time', default_value='true')
 	world_arg = DeclareLaunchArgument('world_arg', default_value=world_file)
 	rviz_config_file = DeclareLaunchArgument('rviz_config_file', default_value=rviz_config)
@@ -66,5 +67,10 @@ def generate_launch_description():
 		output='screen',
 	)
 	ld.add_action(drive_bridge)
+
+	for bot in LaunchConfiguration('n_bots'):
+		rviz = Node(name='rviz_bot', package='rviz2', executable='rviz2')
+		ld.add_action(rviz)
+		
 
 	return ld
