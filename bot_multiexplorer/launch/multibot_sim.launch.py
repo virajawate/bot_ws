@@ -20,6 +20,8 @@ def generate_launch_description():
 	world_arg = DeclareLaunchArgument('world_arg', default_value=world_file)
 	rviz_config_file = DeclareLaunchArgument('rviz_config_file', default_value=rviz_config)
 	ld.add_action(world_arg)
+	ld.add_action(use_rviz)
+	ld.add_action(n_bots)
 	ld.add_action(use_sim_time)
 	ld.add_action(rviz_config_file)
 	bringup_launch = os.path.join(pkg_bringup, 'launch', 'bot_bringup.launch.py')
